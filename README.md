@@ -1,6 +1,6 @@
 # PDF Merge Utility v1.2
 
-A free, offline Windows Python app for **merging** PDF/JPG/PNG/TXT files and **splitting** PDFs into individual PDF, JPG, or PNG files.
+A free, offline Windows Python app for **merging** PDF, JPG, PNG, WebP, and TXT files and **splitting** PDFs into individual PDF, JPG, or PNG files.
 
 ## Install and launch
 
@@ -14,7 +14,7 @@ Then double-click `run_pdf_merge.bat` or run `python pdf_merge_utility.py`.
 
 ## Merge Files tab
 
-Add multiple PDFs, JPGs, PNGs, or TXT files using **Add Files** or drag and drop. Arrange them with Move Up/Down, remove unwanted files, and select **Merge & Save** to choose the output PDF filename. Existing PDF pages are retained; images are fitted to US Letter pages with half-inch margins; text is wrapped onto letter-size pages.
+Add PDF, JPG, PNG, WebP (`.webp`), or TXT files using **Add Files** or drag and drop. Arrange them with Move Up/Down, remove unwanted files, and select **Merge & Save** to choose the output PDF filename. Existing PDF pages are retained. Images are fitted to US Letter pages with half-inch margins, and text is wrapped onto letter-size pages. Transparent WebP images use a white background. Animated WebP files contribute their first frame as a single page.
 
 ## Split PDF tab (new in v1.2)
 

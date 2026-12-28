@@ -1,4 +1,4 @@
-"""PDF Merge Utility v1.2 — combine PDF, JPEG, PNG, and TXT files."""
+"""PDF Merge Utility v1.2 — combine PDF, JPEG, PNG, WebP, and TXT files."""
 from __future__ import annotations
 
 import os
@@ -20,7 +20,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from tkinterdnd2 import DND_FILES, TkinterDnD
 
 
-SUPPORTED = {".pdf", ".jpg", ".jpeg", ".png", ".txt"}
+IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
+SUPPORTED = {".pdf", *IMAGE_EXTENSIONS, ".txt"}
 
 
 def image_to_pdf(path: Path) -> BytesIO:
@@ -149,7 +150,7 @@ class PDFMergeApp:
         self.root.geometry("800x550")
         self.root.minsize(590, 390)
         self.paths: list[Path] = []
-        self.status = tk.StringVar(value="Add PDFs, JPGs, PNGs, or TXT files using the button or drag and drop.")
+        self.status = tk.StringVar(value="Add PDFs, JPGs, PNGs, WebP images, or TXT files.")
         self._build_ui()
 
     def _build_ui(self) -> None:
@@ -161,7 +162,7 @@ class PDFMergeApp:
         notebook.add(split_tab, text="Split PDF")
         self._build_split_ui(split_tab)
         ttk.Label(outer, text="Merge Files", font=("Segoe UI", 18, "bold")).pack(anchor="w")
-        ttk.Label(outer, text="Combine PDF, JPG, PNG, and TXT files in the order shown. Drag files here or use Add Files.").pack(anchor="w", pady=(3, 12))
+        ttk.Label(outer, text="Combine PDF, JPG, PNG, WebP, and TXT files in the order shown. Drag files here or use Add Files.", wraplength=550).pack(anchor="w", pady=(3, 12))
 
         center = ttk.Frame(outer)
         center.pack(fill="both", expand=True)
@@ -356,7 +357,17 @@ class PDFMergeApp:
         self.status.set(f"Added {added} file(s)" + (f"; ignored {ignored} duplicate/unsupported item(s)." if ignored else "."))
 
     def add_files(self) -> None:
-        filenames = filedialog.askopenfilenames(title="Choose files to combine", filetypes=[("Supported files", "*.pdf *.jpg *.jpeg *.png *.txt"), ("PDF files", "*.pdf"), ("Images", "*.jpg *.jpeg *.png"), ("Text files", "*.txt"), ("All files", "*.*")])
+        image_patterns = " ".join(f"*{extension}" for extension in IMAGE_EXTENSIONS)
+        filenames = filedialog.askopenfilenames(
+            title="Choose files to combine",
+            filetypes=[
+                ("Supported files", f"*.pdf {image_patterns} *.txt"),
+                ("PDF files", "*.pdf"),
+                ("Images", image_patterns),
+                ("Text files", "*.txt"),
+                ("All files", "*.*"),
+            ],
+        )
         if filenames:
             self._append(list(filenames))
 
